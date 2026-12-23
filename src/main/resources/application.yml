@@ -1,0 +1,26 @@
+server:
+  address: 127.0.0.1
+  port: 8080
+  error:
+    include-message: never
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/workflow}
+    username: ${DATABASE_USER:workflow}
+    password: ${DATABASE_PASSWORD:workflow-local}
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+workflow:
+  provider:
+    mode: ${LLM_MODE:mock}
+    base-url: ${LLM_BASE_URL:}
+    api-key: ${LLM_API_KEY:}
+    model: ${LLM_MODEL:demo}
+    max-output-tokens: ${LLM_MAX_OUTPUT_TOKENS:6000}
+springdoc:
+  api-docs:
+    path: /api/v3/api-docs
+  swagger-ui:
+    path: /api/swagger-ui.html
+    disable-swagger-default-url: true
